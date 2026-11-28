@@ -15,6 +15,43 @@ function game(){
   return context;
 }
 
+test('corrected meanings reach both translation directions in every shared exam book',()=>{
+  const g=game();
+  for(const [book,en,zh] of [
+    ...['hs','cet4','cet6','toefl'].map(book=>[book,'affection','喜爱；爱意；关爱之情']),
+    ['1b','skirt','半身裙'],
+    ['cet6','sensible','明智的；合乎情理的'],
+    ['hs','subscribe','订阅；定期付费；赞同（与 to 连用）']
+  ]){
+    const {words}=g.poolsFor({words:[book],phrases:[book]});
+    const entry=words.find(([word])=>word===en);
+    assert.equal(entry?.[1],zh,book+' '+en);
+    for(const kind of [0,1]){
+      const question=g.makeQuestion(entry,kind,words);
+      assert.equal(question.prompt,kind===0?en:zh);
+      assert.equal(question.answer,kind===0?zh:en);
+      assert.equal(question.options.length,4);
+      assert.ok(question.options.includes(question.answer));
+    }
+  }
+});
+
+test('corrected phrase meanings are used as cloze hints',()=>{
+  const g=game();
+  for(const [book,en,zh] of [
+    ['8a','reach for','伸手去拿或够……'],
+    ['9a','set foot on','踏上；登上'],
+    ['cet4','meet a deadline','在规定的截止时间前完成']
+  ]){
+    const {phrases}=g.poolsFor({words:[book],phrases:[book]});
+    const entry=phrases.find(([phrase])=>phrase===en);
+    assert.equal(entry?.[1],zh,book+' '+en);
+    const question=g.makeQuestion(entry,2,phrases);
+    assert.equal(question.hint,zh+' · 选词补全短语');
+    assert.equal(question.prompt.replace('____',question.answer),en);
+  }
+});
+
 test('a missed word waits three answered rounds across runs and action types',()=>{
   const g=game(), journal={}, pools=g.poolsFor({words:['7a'],phrases:['5a']});
   const word=pools.words[0][0];
