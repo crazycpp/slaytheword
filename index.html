@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5edda"><title>词境远征 · Slay the Word</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="titleScreen" aria-labelledby="gameTitle">
+  <div class="title-landscape" aria-hidden="true">
+    <span class="title-weather-frame"><span class="title-weather">
+      <span class="title-cloud-bank far"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="title-cloud-bank near"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </span></span>
+    <span class="title-leaves"><i></i><i></i></span>
+    <span class="title-hero"><img src="assets/hero.png" width="422" height="378" alt=""></span>
+    <span class="title-slime"><img src="assets/slime.png" width="310" height="287" alt=""></span>
+    <!-- Clip foreground sprites from the painted arenas; the landscape stays fixed. -->
+    <svg class="title-bough" viewBox="0 0 380 180" focusable="false">
+      <defs><clipPath id="title-bough-cut"><path d="M0 0H380V11Q362 8 350 0H334Q342 11 346 33Q311 27 289 9Q300 35 287 56Q271 43 254 15Q251 34 236 44Q221 37 217 13L204 15Q209 33 191 53Q169 38 164 17L138 23Q163 29 173 63L171 82Q148 74 129 54Q132 69 122 80L104 63L98 65Q110 84 87 103Q60 85 65 60L48 57Q45 79 33 86Q53 87 64 98L48 109Q89 103 106 153Q77 149 56 135Q70 158 54 179Q33 164 26 143L23 157L12 142L5 159L0 154Z M56 41L67 40L77 46L70 57L56 55L65 51Z" clip-rule="evenodd"/></clipPath></defs>
+      <image href="assets/forest.webp" width="1448" height="1086" clip-path="url(#title-bough-cut)"/>
+    </svg>
+    <svg class="title-grass grass-left" viewBox="0 0 160 187" focusable="false">
+      <defs><clipPath id="title-blades-cut"><path d="M0 48Q15 18 51 5Q25 23 16 76Q40 42 76 44Q42 54 22 96Q40 76 65 66Q43 83 27 117Q46 100 85 96Q56 105 40 137Q67 131 87 111L94 106Q79 132 67 147Q89 130 103 129Q86 148 81 157Q106 151 130 176Q101 164 76 171L56 187H0Z"/></clipPath></defs>
+      <image href="assets/creek-arena.webp" x="0" y="-633" width="1640" height="820" clip-path="url(#title-blades-cut)"/>
+    </svg>
+    <svg class="title-grass grass-right" viewBox="36 14 148 213" focusable="false">
+      <defs><clipPath id="title-reeds-cut"><path d="M94 226Q85 188 53 176Q79 181 92 202Q83 167 56 142Q88 164 99 196Q93 154 69 123Q96 146 104 178Q97 135 79 101Q61 90 39 62Q65 69 81 97Q96 126 107 157Q105 118 99 96Q85 80 91 45Q107 64 102 95Q109 126 111 158Q116 118 127 82Q136 39 177 18Q159 33 150 48L162 42Q144 63 130 80Q117 122 116 160Q127 117 148 95Q127 135 121 174Q139 141 158 135Q138 159 127 189Q153 157 175 151Q149 174 134 199Q148 188 164 188Q138 202 123 222L108 226Z"/></clipPath></defs>
+      <image href="assets/creek-arena.webp" x="-1380" y="-264" width="1640" height="820" clip-path="url(#title-reeds-cut)"/>
+    </svg>
+  </div>
+  <div class="title-emblem">
+    <span class="title-english" lang="en">Slay the Word</span>
+    <h1 id="gameTitle" tabindex="-1">词境远征</h1>
+  </div>
+  <div class="title-menu">
+    <div class="save-entry">
+      <i data-icon="book" aria-hidden="true"></i>
+      <div><strong id="slotChapter">冒险存档</strong><p id="slotDetail">尚无冒险记录</p></div>
+    </div>
+    <div class="title-actions" id="titleActions">
+      <button id="newGame"><i data-icon="flag"></i><span>开始游戏</span></button>
+      <button id="continueGame" disabled><i data-icon="map"></i><span>继续游戏</span></button>
+    </div>
+    <p class="save-note">本机单存档 · 每关自动保存</p>
+    <p id="titleAudioStatus" role="status" hidden></p>
+  </div>
+  <button id="titleSound" class="title-study" type="button" aria-label="开启游戏声音"></button>
+  <button id="study" class="title-study" aria-haspopup="dialog"><span><i data-icon="book"></i>背单词</span></button>
+</main>
+<p id="saveError" role="status" hidden>浏览器未能保存进度。请检查此网站的存储权限或设备空间。</p>
+<div id="gameScreen" hidden><header><div class="topbar"><button id="home" class="brand" aria-label="返回开始画面" title="返回开始画面"><img src="assets/book.png" alt=""><span>词境远征<small lang="en">Slay the Word</small></span></button><nav aria-label="冒险导航"><button id="battleNav" class="selected" aria-current="page"><i data-icon="swords"></i><span>战斗</span></button><button id="map"><i data-icon="map"></i><span>冒险地图</span></button><button id="book"><i data-icon="book"></i><span>单词图鉴</span></button></nav><div class="tools"><button id="sound" class="iconbtn" aria-label="开启音效" title="开启音效"></button><button id="help" class="iconbtn" aria-label="玩法说明" title="玩法说明"><i data-icon="help"></i></button></div></div><p id="audioStatus" role="status" hidden></p></header>
+<main><section aria-labelledby="place"><div class="heading"><div><div class="eyebrow"><b></b><span id="chapter">CHAPTER 01</span><em></em></div><h1 id="place">森林小径</h1></div><div class="heading-tools"><button id="banks" class="route" aria-haspopup="dialog"><i data-icon="book"></i><span>词库</span><small id="bankName"></small></button><button id="route" class="route"><i data-icon="flag"></i><span id="floor"></span><span class="pips" aria-hidden="true"></span></button></div></div>
+<div class="battle-frame"><div id="scene" class="scene" role="group" aria-label="战斗场景"><div class="hud hero-hud"><div class="hud-name"><span class="dot"></span>见习勇者</div><div class="life"><i data-icon="heart"></i><span id="heroHP"></span></div><div class="track"><b id="heroFill"></b></div></div><div class="turn" id="turn"></div><div class="hud enemy-hud"><div class="hud-name"><span class="dot"></span><span id="enemyName"></span></div><div class="life"><i data-icon="heart"></i><span id="enemyHP"></span></div><div class="track"><b id="enemyFill"></b></div></div>
+<div class="actor hero"><span class="actor-pose"><img src="assets/hero.png" alt="手持短剑的红围巾勇者"><span id="thornBlade" hidden aria-hidden="true"><svg viewBox="0 0 422 378" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M328 191q17-14 20-27t20-19q11-5 16-20l22-21" stroke="#285437" stroke-width="8"/><path d="M328 191q17-14 20-27t20-19q11-5 16-20l22-21" stroke="#c6ff95" stroke-width="4"/><path d="m343 174-2-14 9 7zm15-25 12 1-10 6zm20-15-1-13 7 6zm13-18 10-1-8 6z" fill="#e1ffa6" stroke="#41663c" stroke-width="1.5"/></svg></span></span></div><div class="actor foe"><button id="intent" class="intent" aria-haspopup="dialog"></button><span class="actor-pose"><img id="foeImg" src="assets/slime.png" alt="头上长着绿芽的史莱姆"></span><span id="bossTell" class="boss-tell" aria-hidden="true" hidden></span></div></div>
+<div id="relicSignals" role="status" hidden></div><div class="battle-status" aria-live="polite"><span class="status-label"><i class="playtri"></i><b id="phaseName"></b></span><span id="phaseText"></span><button id="pack" hidden aria-haspopup="dialog"></button></div></div></section>
+<section id="battleQuiz" hidden aria-labelledby="quizTitle"></section>
+<section id="recap" class="recap" aria-labelledby="recapTitle" hidden>
+<div class="quiz-head"><i class="action-emblem"><img id="recapIcon" alt=""></i><h2 id="recapTitle"></h2><span id="recapAction"></span></div>
+<div class="result-paper"><div class="answer-block"><div class="answer-word"><b>正确答案</b><h3 id="recapWord"></h3><p id="recapGloss"></p></div><div id="recapVoice"></div></div>
+<div class="turn-lines"><div class="turn-line" id="playerLine"></div><div class="turn-line" id="enemyLine"></div></div>
+<button id="advance" class="primary"></button></div></section>
+<section id="actionPanel" aria-labelledby="actionTitle"><div class="section-title"><div><i class="double-chevron"></i><h2 id="actionTitle">选择行动</h2></div><span class="hotkeys"><i data-icon="keyboard"></i> 快捷键 <kbd>1</kbd> – <kbd>4</kbd></span></div><div id="cards" class="cards"></div></section>
+<details id="log"><summary><i data-icon="log"></i><b>战斗记录</b><span id="latest"></span><i data-icon="chevron"></i></summary><ol id="logList"></ol></details>
+</main></div><dialog id="dialog" aria-labelledby="modalTitle"><div id="modalBody"></div></dialog><script src="pep-vocabulary.js"></script><script src="engine.js"></script><script src="ui.js"></script></body></html>

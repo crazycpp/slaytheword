@@ -1,0 +1,11 @@
+{
+  "name": "slaytheword",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "test:mobile": "bash tests/run-mobile.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
