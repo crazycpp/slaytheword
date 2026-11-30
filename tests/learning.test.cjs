@@ -52,6 +52,25 @@ test('corrected phrase meanings are used as cloze hints',()=>{
   }
 });
 
+test('textbook glosses distinguish direction, context and specific meanings',()=>{
+  const g=game();
+  for(const [book,en,zh] of [
+    ['5a','chess','国际象棋'],
+    ['6a','into','进入……里面；到……里面'],
+    ['8b','onto','到……上面（表示移动到某物表面）'],
+    ['8b','inspiration','灵感；给人启发或鼓舞的人或事物'],
+    ['9a','worldwide','世界范围的；在全世界']
+  ]){
+    const {words}=g.poolsFor({words:[book],phrases:[book]});
+    const entry=words.find(([word])=>word===en);
+    assert.equal(entry?.[1],zh,book+' '+en);
+    assert.equal(g.makeQuestion(entry,1,words).prompt,zh);
+  }
+  const {phrases}=g.poolsFor({words:['8b'],phrases:['8b']});
+  const entry=phrases.find(([phrase])=>phrase==='even though');
+  assert.equal(g.makeQuestion(entry,2,phrases).hint,'尽管；虽然 · 选词补全短语');
+});
+
 test('a missed word waits three answered rounds across runs and action types',()=>{
   const g=game(), journal={}, pools=g.poolsFor({words:['7a'],phrases:['5a']});
   const word=pools.words[0][0];
